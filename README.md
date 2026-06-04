@@ -1,26 +1,24 @@
-# 🥋 Rubão Team Jiu-Jitsu — Portal
+# 🥋 Rubão Team Jiu-Jitsu — Site oficial
 
-Site oficial e pacote de marketing/operação da **Rubão Team Jiu-Jitsu** (Brasília-DF).
+Site da **Rubão Team Jiu-Jitsu** (Brasília-DF), publicado via **GitHub Pages + GitHub Actions**.
 
-🌐 **Site no ar:** https://rafiuskes.github.io/rubao_jjb/
+🌐 **Site:** https://www.rubaojjb.com.br
+*(enquanto o DNS propaga: https://rafiuskes.github.io/rubao_jjb/)*
 
 > *"Camada por camada, sua melhor versão."*
 > Método **GROUNDWORK** · Prof. **Rubens Martins (Rubão)** · Faixa-preta · +10 anos
 
----
-
-## 📂 Estrutura
-- **`index.html`** + **`img/`** — landing page (mobile-first portrait, WCAG 2.1 AA, formulário → WhatsApp já preenchido, fotos reais do tatame).
-- **`entregaveis/`** — pacote completo de expansão de marca:
-  - `00-plano-mestre/` — plano mestre, QA e pesquisa de preços
-  - `01-branding/` — arquitetura de marca, slogans, tom de voz
-  - `02-ux-design/` — landing + folder 3 dobras
-  - `03-marketing/` — funil de e-mails + roteiros de posts
-  - `04-educacao-operacao/` — Manual do Método GROUNDWORK (.docx) + planilha por camada (.xlsx)
-  - `05-engenharia-agentes/` — coletor YouTube + prompt de extração
+## 📂 Conteúdo (somente o site)
+- **`index.html`** — landing page (mobile-first portrait, carrossel de fotos, 5 depoimentos, WCAG 2.1 AA, formulário → WhatsApp).
+- **`img/`** — fotos do tatame e logo oficial.
+- `404.html` · `robots.txt` · `.nojekyll` · `CNAME` (domínio).
+- **`.github/workflows/pages.yml`** — deploy automático via GitHub Actions.
 
 ## 🚀 Deploy
-Publicado via **GitHub Pages** (branch `main`, raiz `/`). Cada `git push` atualiza o site automaticamente em ~1 min.
+Cada `git push` na branch `main` dispara o workflow do **GitHub Actions**, que publica somente o site (pasta `_site`). Domínio: **www.rubaojjb.com.br**.
 
 ## 📞 Contato
-📱 WhatsApp **(61) 9115-7629** · 📷 [@rubaojjb_team](https://instagram.com/rubaojjb_team) · 📍 Clube APCEF/DF — SCEN Trecho 03, Asa Norte, Brasília-DF
+📱 WhatsApp **(61) 9115-7629** · 📷 [@rubaojjb_team](https://instagram.com/rubaojjb_team) · 📍 Clube APCEF/DF — SCEN Trecho 03, Asa Norte, Brasília-DF.
+
+---
+*O material interno de estratégia e marketing fica em um repositório **privado** separado (`rubao_jjb_projeto`).*
