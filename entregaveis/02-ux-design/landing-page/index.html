@@ -6,7 +6,8 @@
 <title>Rubão Team Jiu-Jitsu — Aula Experimental Grátis em Brasília-DF</title>
 <meta name="description" content="Escola premium de Jiu-Jitsu em Brasília-DF (Clube APCEF). Comece do zero com segurança pela Metodologia GROUNDWORK. Agende sua aula experimental gratuita.">
 <meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111111'/><text x='50' y='74' font-size='66' font-family='Arial,sans-serif' font-weight='900' fill='%23d11414' text-anchor='middle'>R</text></svg>">
+<link rel="icon" type="image/png" href="img/logo-96.png">
+<link rel="apple-touch-icon" href="img/logo-480.png">
 <!-- Open Graph / preview ao compartilhar (WhatsApp, Instagram, Facebook) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -16,15 +17,11 @@
 <meta property="og:url" content="https://rafiuskes.github.io/rubao_jjb/">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- ========================================================================
-     LANDING PAGE — RUBÃO TEAM  |  v2 (com fotos reais)
-     • Mobile-first PORTRAIT (tráfego do Instagram) · ZERO requisições externas
-     • Hero full-bleed com foto real + overlay (LCP: img eager/high priority)
-     • Galeria do treino · foto real do professor · Localização + Mapa + Horários
-     • CTA único -> WhatsApp já preenchido (wa.me) · WCAG AA
-     Fotos em img/ . Substitua depoimentos [COLOCAR ...] por reais.
-     WhatsApp: (61) 9115-7629 -> wa.me/556191157629
-======================================================================== -->
+<!-- ====================================================================
+     LANDING — RUBÃO TEAM | v4 (logo + fotos selecionadas + carrossel + depoimentos)
+     Mobile-first portrait · zero requisições externas · WCAG AA
+     Fotos curadas por triagem de visão (44 -> 10). WhatsApp wa.me/556191157629
+==================================================================== -->
 <style>
   :root{
     --preto:#111111; --grafite:#1d1d1f; --branco:#ffffff;
@@ -46,7 +43,6 @@
   section{padding:clamp(48px,8vw,84px) 0}
   .eyebrow{display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--vermelho); margin-bottom:.6em}
 
-  /* CTA */
   .cta{display:inline-flex; align-items:center; gap:.5em; justify-content:center; background:var(--vermelho);
     color:#fff; font-weight:800; font-size:1.05rem; padding:16px 28px; border-radius:var(--raio); text-decoration:none;
     border:none; cursor:pointer; box-shadow:var(--sombra); text-align:center; transition:transform .12s, background .12s; min-height:54px}
@@ -55,27 +51,31 @@
   .cta--lg{font-size:1.15rem; padding:18px 34px}
   .cta--block{display:flex; width:100%}
 
-  /* Barra fixa */
   .topbar{position:sticky; top:0; z-index:50; background:rgba(17,17,17,.96); backdrop-filter:saturate(140%) blur(6px); color:#fff}
-  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; padding-block:10px}
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; padding-block:8px}
   .brand{display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.02em; color:#fff; text-decoration:none}
-  .brand .mark{width:34px;height:34px;border-radius:8px;background:var(--vermelho);display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.1rem}
+  .brand img{width:34px;height:34px;border-radius:50%;background:#fff}
   .topbar .cta{padding:10px 18px; font-size:.95rem; min-height:auto; box-shadow:none}
 
-  /* HERO full-bleed com foto */
+  /* HERO */
   .hero{position:relative; min-height:92vh; display:flex; align-items:flex-end; color:#fff; overflow:hidden}
-  .hero-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; z-index:0}
+  .hero-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 26%; z-index:0}
   .hero-overlay{position:absolute; inset:0; z-index:1;
-    background:linear-gradient(180deg, rgba(17,17,17,.45) 0%, rgba(17,17,17,.55) 45%, rgba(17,17,17,.86) 100%)}
+    background:linear-gradient(180deg, rgba(17,17,17,.5) 0%, rgba(17,17,17,.6) 42%, rgba(17,17,17,.92) 100%)}
   .hero-content{position:relative; z-index:2; padding-bottom:clamp(36px,7vh,72px); padding-top:90px}
-  .hero h1{font-size:clamp(2.1rem,7vw,3.5rem); font-weight:900; text-shadow:0 2px 18px rgba(0,0,0,.4)}
+  .hero h1{font-size:clamp(2.1rem,7vw,3.5rem); font-weight:900; text-shadow:0 2px 18px rgba(0,0,0,.5)}
   .hero h1 .hl{color:var(--amarelo)}
-  .hero .sub{font-size:clamp(1.05rem,2.6vw,1.3rem); color:#f0f0f2; max-width:34ch; margin:.5em 0 1.4em; text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .hero .sub{font-size:clamp(1.05rem,2.6vw,1.3rem); color:#f0f0f2; max-width:34ch; margin:.5em 0 1.4em; text-shadow:0 1px 12px rgba(0,0,0,.6)}
   .hero .trust{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:18px; font-size:.9rem; color:#e7e7ea}
   .hero .trust span{display:inline-flex;align-items:center;gap:6px}
   .hero .trust b{color:#fff}
 
-  /* Dores */
+  /* BRAND STRIP (linhagem) */
+  .brandstrip{background:#fff;border-bottom:1px solid var(--borda);padding:30px 0}
+  .brandstrip .wrap{text-align:center}
+  .brandstrip img{width:104px;height:auto;margin:0 auto 10px}
+  .brandstrip p{margin:0;color:var(--cinza-tx);font-size:.9rem;letter-spacing:.03em}
+
   .pains{background:var(--cinza-bg)}
   .pain-grid{display:grid; gap:18px}
   .pain{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:22px}
@@ -83,7 +83,6 @@
   .bridge{text-align:center;font-size:clamp(1.3rem,3.5vw,1.8rem);font-weight:800;margin-top:32px}
   .bridge .hl{color:var(--vermelho)}
 
-  /* GROUNDWORK */
   .layers-list{display:grid; gap:12px; margin-top:8px}
   .layer{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; background:#fff;border:1px solid var(--borda);
     border-left:5px solid var(--vermelho); border-radius:var(--raio); padding:16px 18px}
@@ -92,7 +91,6 @@
   .layer p{margin:0; color:var(--cinza-tx); font-size:.95rem}
   .note{margin-top:18px; padding:14px 18px; background:#fff7d6; border-radius:12px; font-size:.95rem}
 
-  /* Turmas */
   .turmas{background:var(--preto); color:#fff}
   .turmas h2{color:#fff}
   .turma-grid{display:grid; gap:16px}
@@ -101,32 +99,36 @@
   .turma h3{font-size:1.15rem; margin-bottom:4px}
   .turma p{color:#b8b8be; font-size:.95rem; margin:0}
 
-  /* Galeria */
+  /* CARROSSEL (genérico: galeria e depoimentos) */
   .galeria{background:var(--cinza-bg)}
-  .gal-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:10px}
-  .gal-grid a{display:block; border-radius:var(--raio); overflow:hidden; aspect-ratio:3/4}
-  .gal-grid img{width:100%;height:100%;object-fit:cover; transition:transform .3s}
-  .gal-grid a:hover img,.gal-grid a:focus-visible img{transform:scale(1.05)}
-  .gal-grid a:focus-visible{outline:3px solid var(--vermelho); outline-offset:2px}
+  .carousel{position:relative; margin-top:12px}
+  .track{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 2px 10px; scrollbar-width:none}
+  .track::-webkit-scrollbar{display:none}
+  .track > *{scroll-snap-align:center; flex:0 0 80%}
+  .gal figure{margin:0;border-radius:var(--raio);overflow:hidden;aspect-ratio:3/4;background:#000}
+  .gal figure img{width:100%;height:100%;object-fit:cover}
+  .car-nav{display:flex;justify-content:center;gap:14px;margin-top:8px}
+  .car-arrow{width:46px;height:46px;border-radius:50%;border:2px solid var(--borda);background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;display:grid;place-items:center;color:var(--preto)}
+  .car-arrow:hover,.car-arrow:focus-visible{border-color:var(--vermelho);color:var(--vermelho)}
+  .car-arrow:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+  .car-hint{text-align:center;font-size:.8rem;color:var(--cinza-tx);margin-top:6px}
 
-  /* Prova social */
-  .reviews-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:24px}
-  .stars{color:#f5a623;font-size:1.4rem;letter-spacing:2px}
-  .rev-grid{display:grid;gap:16px}
-  .rev{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px}
-  .rev .who{display:flex;align-items:center;gap:12px;margin-top:14px}
-  .rev .av{width:42px;height:42px;border-radius:50%;background:var(--cinza-bg);display:grid;place-items:center;font-weight:800;color:var(--vermelho)}
+  /* DEPOIMENTOS */
+  .rev{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+  .rev .q{font-size:1.02rem;line-height:1.5}
+  .rev .q::before{content:"“";color:var(--vermelho);font-size:1.6rem;font-weight:800;margin-right:2px}
+  .rev .who{display:flex;align-items:center;gap:12px;margin-top:18px}
+  .rev .av{width:44px;height:44px;border-radius:50%;background:var(--cinza-bg);display:grid;place-items:center;font-weight:800;color:var(--vermelho);flex:none}
   .rev .who b{display:block;font-size:.95rem}
   .rev .who span{font-size:.82rem;color:var(--cinza-tx)}
+  .stars{color:#f5a623;font-size:1.3rem;letter-spacing:2px}
 
-  /* Professor */
   .prof{background:var(--cinza-bg)}
   .prof .wrap{display:grid;gap:28px;align-items:center}
-  .prof img{border-radius:18px; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:50% 30%}
+  .prof img{border-radius:18px; width:100%; aspect-ratio:3/4; object-fit:cover; object-position:50% 22%}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .badge{background:#fff;border:1px solid var(--borda);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600}
 
-  /* Passos */
   .steps{display:grid;gap:18px;counter-reset:s}
   .step{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
   .step .n{counter-increment:s;background:var(--vermelho);color:#fff;font-weight:900;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem}
@@ -134,7 +136,6 @@
   .step h3{font-size:1.1rem;margin-bottom:2px}
   .step p{margin:0;color:var(--cinza-tx)}
 
-  /* Formulário */
   .form-sec{background:linear-gradient(180deg,#1d1d1f,#111); color:#fff}
   .form-card{background:#fff;color:var(--grafite);border-radius:20px;padding:clamp(24px,4vw,40px);max-width:560px;margin-inline:auto;box-shadow:var(--sombra)}
   .form-card h2{text-align:center}
@@ -150,7 +151,6 @@
   .form-card .cta{margin-top:24px}
   .form-card .fineprint{text-align:center;font-size:.82rem;color:var(--cinza-tx);margin-top:14px}
 
-  /* Localização + Horários */
   .local-grid{display:grid;gap:28px;align-items:start}
   .local img{border-radius:18px;width:100%;aspect-ratio:4/3;object-fit:cover}
   .addr{display:flex;gap:10px;align-items:flex-start;margin:6px 0 16px;color:var(--cinza-tx)}
@@ -161,7 +161,6 @@
   .grade td:first-child{font-weight:700;white-space:nowrap}
   .grade tr:nth-child(even) td{background:var(--cinza-bg)}
 
-  /* FAQ */
   details{background:#fff;border:1px solid var(--borda);border-radius:12px;margin-bottom:12px;overflow:hidden}
   summary{cursor:pointer;padding:18px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
   summary::-webkit-details-marker{display:none}
@@ -169,7 +168,6 @@
   details[open] summary::after{transform:rotate(45deg)}
   details .a{padding:0 20px 18px;color:var(--cinza-tx)}
 
-  /* Final + rodapé */
   .final{background:var(--vermelho);color:#fff;text-align:center}
   .final h2{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem)}
   .final .cta{background:#fff;color:var(--vermelho)}
@@ -181,18 +179,14 @@
   .foot-links{display:flex;flex-wrap:wrap;gap:10px 26px}
   .legal{border-top:1px solid #2a2a2e;padding-top:18px;font-size:.8rem;color:#8a8a90}
 
-  /* CTA fixo mobile */
   .mobile-cta{position:fixed;bottom:0;left:0;right:0;z-index:60;padding:10px 14px;background:rgba(17,17,17,.97);display:none}
   .mobile-cta .cta{width:100%}
 
-  /* Responsivo */
   @media (min-width:760px){
     .hero{align-items:center; min-height:min(86vh,760px)}
-    .hero-bg{object-position:50% 30%}
     .pain-grid{grid-template-columns:repeat(3,1fr)}
     .turma-grid{grid-template-columns:repeat(3,1fr)}
-    .gal-grid{grid-template-columns:repeat(3,1fr)}
-    .rev-grid{grid-template-columns:repeat(3,1fr)}
+    .track > *{flex-basis:31%}
     .steps{grid-template-columns:repeat(3,1fr)}
     .prof .wrap{grid-template-columns:.85fr 1.15fr}
     .local-grid{grid-template-columns:1fr 1fr}
@@ -201,8 +195,9 @@
     .topbar .cta{display:none}
     .mobile-cta{display:block}
     body{padding-bottom:74px}
+    .rev{min-height:230px}
   }
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease, transform .55s ease;will-change:opacity,transform}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease, transform .55s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -210,10 +205,9 @@
 <body>
 <a class="skip" href="#agendar">Pular para agendar minha aula</a>
 
-<!-- BARRA FIXA -->
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#topo"><span class="mark" aria-hidden="true">R</span> RUBÃO TEAM</a>
+    <a class="brand" href="#topo"><img src="img/logo-96.png" alt="" width="34" height="34"> RUBÃO TEAM</a>
     <a class="cta" href="#agendar">Aula experimental grátis</a>
   </div>
 </header>
@@ -221,7 +215,7 @@
 
 <!-- HERO -->
 <section class="hero" id="topo">
-  <img class="hero-bg" src="img/hero.jpg" alt="Treino de Jiu-Jitsu no tatame da Rubão Team em Brasília" fetchpriority="high" width="900" height="1200">
+  <img class="hero-bg" src="img/hero.jpg" alt="Professor Rubão (Rubens Martins), faixa-preta, em pé no tatame de competição" fetchpriority="high" width="1170" height="1230">
   <div class="hero-overlay"></div>
   <div class="wrap hero-content">
     <span class="eyebrow" style="color:#fff">🥋 Jiu-Jitsu premium • Brasília-DF</span>
@@ -233,6 +227,14 @@
       <span>✅ <b>100% grátis</b>, sem compromisso</span>
       <span>👕 Sem kimono na 1ª aula</span>
     </div>
+  </div>
+</section>
+
+<!-- BRAND STRIP -->
+<section class="brandstrip">
+  <div class="wrap">
+    <img src="img/logo-480.png" alt="Brasão oficial Rubão Team Jiu-Jitsu" width="104" height="105" loading="lazy">
+    <p>Filiada à <b>Cia de Lutas · Weberty Viana</b> — tradição e linhagem no tatame</p>
   </div>
 </section>
 
@@ -282,30 +284,47 @@
   </div>
 </section>
 
-<!-- GALERIA -->
+<!-- GALERIA (carrossel) -->
 <section class="galeria" id="galeria">
   <div class="wrap">
     <span class="eyebrow">O treino de verdade</span>
     <h2>Bem-vindo ao nosso tatame</h2>
-    <div class="gal-grid">
-      <a href="img/treino-guarda.jpg" target="_blank" rel="noopener"><img src="img/treino-guarda.jpg" alt="Aluno trabalhando a guarda durante o treino" loading="lazy" width="900" height="1200"></a>
-      <a href="img/treino-montada.jpg" target="_blank" rel="noopener"><img src="img/treino-montada.jpg" alt="Posição de montada — controle no Jiu-Jitsu" loading="lazy" width="900" height="1200"></a>
-      <a href="img/professor.jpg" target="_blank" rel="noopener"><img src="img/professor.jpg" alt="Professor ensinando uma técnica de Jiu-Jitsu" loading="lazy" width="900" height="1200"></a>
+    <div class="carousel gal">
+      <div class="track" tabindex="0" role="region" aria-label="Galeria de fotos do treino (arraste para o lado)">
+        <figure><img src="img/g1.jpg" alt="Professor Rubão em pé no tatame, postura concentrada" loading="lazy" width="1200" height="1600"></figure>
+        <figure><img src="img/g2.jpg" alt="Passagem de guarda durante o treino de Jiu-Jitsu" loading="lazy" width="1200" height="1600"></figure>
+        <figure><img src="img/g3.jpg" alt="Instrutor demonstrando uma técnica no solo" loading="lazy" width="1200" height="1600"></figure>
+        <figure><img src="img/g4.jpg" alt="Mestre faixa-preta ao lado de jovem aluno — mentoria" loading="lazy" width="1200" height="1600"></figure>
+        <figure><img src="img/g5.jpg" alt="Turma da Rubão Team reunida no tatame" loading="lazy" width="1200" height="1600"></figure>
+        <figure><img src="img/g6.jpg" alt="Criança da Rubão Team comemorando com a medalha" loading="lazy" width="960" height="1280"></figure>
+        <figure><img src="img/g7.jpg" alt="Professor com aluna no treino — todos são bem-vindos" loading="lazy" width="1200" height="1600"></figure>
+      </div>
+      <div class="car-nav">
+        <button class="car-arrow" type="button" data-prev aria-label="Foto anterior">‹</button>
+        <button class="car-arrow" type="button" data-next aria-label="Próxima foto">›</button>
+      </div>
+      <p class="car-hint">← arraste para ver mais →</p>
     </div>
   </div>
 </section>
 
-<!-- PROVA SOCIAL -->
+<!-- DEPOIMENTOS (carrossel) -->
 <section id="resultados">
   <div class="wrap">
-    <div class="reviews-head">
-      <span class="stars" aria-hidden="true">★★★★★</span>
-      <div><b>[COLOCAR nota] de 5</b> · <span style="color:var(--cinza-tx)">[COLOCAR nº] avaliações no Google</span></div>
-    </div>
-    <div class="rev-grid">
-      <figure class="rev"><p>"[COLOCAR depoimento real de um ALUNO INICIANTE — como se sentiu acolhido no G0.]"</p><figcaption class="who"><span class="av" aria-hidden="true">A</span><span><b>[Nome]</b><span>Iniciante • 6 meses</span></span></figcaption></figure>
-      <figure class="rev"><p>"[COLOCAR depoimento de um PAI/MÃE de aluno kids — disciplina/foco do filho.]"</p><figcaption class="who"><span class="av" aria-hidden="true">P</span><span><b>[Nome]</b><span>Pai de aluno • RT Kids</span></span></figcaption></figure>
-      <figure class="rev"><p>"[COLOCAR depoimento de COMPETIDOR ou aluno 50+ — resultado concreto.]"</p><figcaption class="who"><span class="av" aria-hidden="true">C</span><span><b>[Nome]</b><span>Competidor • RT Competição</span></span></figcaption></figure>
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <h2>O que dizem nossos alunos</h2>
+    <div class="carousel dep">
+      <div class="track" tabindex="0" role="region" aria-label="Depoimentos de alunos (arraste para o lado)">
+        <figure class="rev"><p class="q">O método GROUNDWORK do Rubão me ajuda a superar qualquer desafio.”</p><figcaption class="who"><span class="av" aria-hidden="true">R</span><span><b>Rafael Campos Pereira</b><span>Aluno · Rubão Team</span></span></figcaption></figure>
+        <figure class="rev"><p class="q">Confiança e respeito do tatame para a vida. Obrigado, professor.”</p><figcaption class="who"><span class="av" aria-hidden="true">L</span><span><b>Leonardo Rezende</b><span>Aluno · Rubão Team</span></span></figcaption></figure>
+        <figure class="rev"><p class="q">Cheguei sem nunca ter treinado e fui acolhido desde o primeiro dia. Aqui evoluí no meu ritmo, sem pular etapa.”</p><figcaption class="who"><span class="av" aria-hidden="true">I</span><span><b>Igor</b><span>Aluno · Rubão Team</span></span></figcaption></figure>
+        <figure class="rev"><p class="q">O Rubão exige na medida certa e ensina com paciência. É uma honra treinar com ele e fazer parte dessa equipe.”</p><figcaption class="who"><span class="av" aria-hidden="true">P</span><span><b>Pedro</b><span>Aluno · Rubão Team</span></span></figcaption></figure>
+        <figure class="rev"><p class="q">Mais que técnica, é uma família no tatame. Gratidão ao professor por tudo o que ele faz por nós.”</p><figcaption class="who"><span class="av" aria-hidden="true">R</span><span><b>Rodrigo</b><span>Aluno · Rubão Team</span></span></figcaption></figure>
+      </div>
+      <div class="car-nav">
+        <button class="car-arrow" type="button" data-prev aria-label="Depoimento anterior">‹</button>
+        <button class="car-arrow" type="button" data-next aria-label="Próximo depoimento">›</button>
+      </div>
     </div>
   </div>
 </section>
@@ -313,7 +332,7 @@
 <!-- PROFESSOR -->
 <section class="prof">
   <div class="wrap">
-    <img src="img/professor.jpg" alt="Professor Rubens Martins (Rubão) ensinando no tatame da Rubão Team" loading="lazy" width="900" height="1200">
+    <img src="img/professor.jpg" alt="Professor Rubens Martins (Rubão), faixa-preta, na academia" loading="lazy" width="1200" height="1600">
     <div>
       <span class="eyebrow">Quem ensina</span>
       <h2>Prof. Rubens Martins <span style="color:var(--vermelho)">(Rubão)</span></h2>
@@ -371,14 +390,13 @@
 <section class="local" id="local">
   <div class="wrap local-grid">
     <div>
-      <img src="img/espaco.jpg" alt="Espaço de treino da Rubão Team no Clube APCEF/DF, em Brasília" loading="lazy" width="900" height="1200">
+      <img src="img/espaco.jpg" alt="Espaço de treino da Rubão Team no Clube APCEF/DF, em Brasília" loading="lazy" width="1200" height="1600">
     </div>
     <div>
       <span class="eyebrow">Onde treinamos</span>
       <h2>Clube APCEF/DF — Asa Norte</h2>
       <p class="addr"><span class="ic" aria-hidden="true">📍</span><span>SCEN, Setor de Clubes Esportivos Norte, Trecho 03, conjunto 03, lotes 2A/2B, DF-004 — Plano Piloto, Brasília-DF, 70800-130 — Clube APCEF/DF.</span></p>
       <a class="cta" href="https://www.google.com/maps/search/?api=1&query=Clube%20APCEF%2FDF%20SCEN%20Trecho%203%20Bras%C3%ADlia" target="_blank" rel="noopener">📍 Como chegar (Google Maps)</a>
-
       <h3 style="margin:28px 0 4px">🕒 Horários das turmas</h3>
       <table class="grade">
         <thead><tr><th>Dia</th><th>Horários</th></tr></thead>
@@ -418,11 +436,10 @@
 
 </main>
 
-<!-- RODAPÉ -->
 <footer>
   <div class="wrap">
     <div>
-      <a class="brand" href="#topo" style="margin-bottom:10px"><span class="mark" aria-hidden="true">R</span> RUBÃO TEAM</a>
+      <a class="brand" href="#topo" style="margin-bottom:10px"><img src="img/logo-96.png" alt="" width="34" height="34"> RUBÃO TEAM</a>
       <p style="margin:0;color:#9a9aa2">Camada por camada, sua melhor versão. · Método GROUNDWORK<br>Prof. <b style="color:#c9c9cf">Rubens Martins (Rubão)</b> · Faixa-preta · +10 anos</p>
     </div>
     <nav class="foot-links" aria-label="Contato">
@@ -440,6 +457,8 @@
 
 <script>
   document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Formulário -> WhatsApp já preenchido
   var WHATS = '556191157629';
   document.getElementById('leadForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -454,14 +473,23 @@
     window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg), '_blank');
   });
 
-  // Scroll reveal — entrada sutil ao rolar (respeita prefers-reduced-motion)
+  // Carrosséis (galeria + depoimentos): setas + arraste nativo
+  document.querySelectorAll('.carousel').forEach(function(c){
+    var track = c.querySelector('.track');
+    var step = function(){ var f = track.firstElementChild; return f ? f.getBoundingClientRect().width + 14 : track.clientWidth*0.8; };
+    var p = c.querySelector('[data-prev]'), n = c.querySelector('[data-next]');
+    if(p) p.addEventListener('click', function(){ track.scrollBy({left:-step(), behavior:'smooth'}); });
+    if(n) n.addEventListener('click', function(){ track.scrollBy({left: step(), behavior:'smooth'}); });
+  });
+
+  // Scroll reveal (respeita prefers-reduced-motion)
   (function(){
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var els = document.querySelectorAll('.pain, .layer, .turma, .gal-grid a, .rev, .step, .prof img, .local-grid > div, .form-card');
+    var els = document.querySelectorAll('.pain, .layer, .turma, .carousel, .prof img, .local-grid > div, .form-card, .step, .brandstrip img');
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
     els.forEach(function(el, i){ el.classList.add('reveal'); el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms'; io.observe(el); });
   })();
 </script>

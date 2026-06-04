@@ -57,7 +57,9 @@
 
 ---
 
-## 4. Recomendação de precificação (você decide — eis a moldura)
+## 4. Precificação — DECISÃO DO CLIENTE
+
+> ✅ **DECIDIDO (jun/2026): mensalidade R$ 500.** Posicionamento **premium** — acima do piso de mercado do DF (R$150–400), sustentado pela **linhagem** (Cia de Lutas / Juquinha) + **método GROUNDWORK**. A **aula experimental gratuita** segue como porta de entrada: o preço aparece na conversa/fechamento (WhatsApp), **não na landing** — o objetivo é a pessoa fazer a primeira aula e "entrar no clima".
 
 Princípio da pesquisa de marca: **premium = valor percebido + escassez + narrativa, nunca desconto.** A Rubão tem 3 ativos que justificam preço acima do piso:
 1. **Linhagem** (Cia de Lutas / Weberty Viana + escola Juquinha desde 1977).
