@@ -1,0 +1,48 @@
+name: Deploy site (GitHub Pages)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Montar _site (apenas arquivos públicos do site)
+        run: |
+          mkdir -p _site/img
+          cp index.html _site/
+          cp 404.html _site/ 2>/dev/null || true
+          cp robots.txt _site/ 2>/dev/null || true
+          cp .nojekyll _site/ 2>/dev/null || true
+          cp CNAME _site/ 2>/dev/null || true
+          cp -r img/. _site/img/
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+      - name: Upload do artefato
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
