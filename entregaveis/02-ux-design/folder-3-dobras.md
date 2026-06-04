@@ -93,7 +93,7 @@ LADO INTERNO (impresso no verso da folha)
   - 🧒 Kids  ·  🌿 Sênior 50+  ·  ⭐ Particular
 - **Formatos:** "Escola (treinos em grupo) ou Treinos Particulares."
 - **Faixa de Planos (editável):**
-  > `MENSAL` · `TRIMESTRAL` · `ANUAL` — [inserir valores/condições]
+  > **Mensal R$ 500** · planos Trimestral e Anual com desconto
   > *Vagas limitadas por turma e horário.*
 
 ---
