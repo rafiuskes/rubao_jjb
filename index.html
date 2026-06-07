@@ -149,6 +149,11 @@
   .obj-group input:focus-visible + label{outline:3px solid var(--amarelo);outline-offset:2px}
   .form-card .cta{margin-top:24px}
   .form-card .fineprint{text-align:center;font-size:.82rem;color:var(--cinza-tx);margin-top:14px}
+  .form-status{text-align:center;font-weight:700;font-size:.95rem;margin-top:14px;min-height:1.2em}
+  .form-status.err{color:var(--vermelho)}
+  .form-status.ok{color:#1a7f37}
+  .form-card input[aria-invalid="true"]{border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(209,20,20,.22)}
+  .form-card .fineprint a{color:var(--vermelho);text-decoration:underline}
 
   /* Localização + Horários */
   .local-grid{display:grid;gap:28px;align-items:start}
@@ -361,7 +366,9 @@
           <input type="radio" id="o6" name="obj" value="Ainda não sei"><label for="o6">🤔 Ainda não sei</label>
         </div>
         <button type="submit" class="cta cta--block cta--lg">Quero minha aula grátis no WhatsApp →</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <p class="fineprint">✅ Grátis e sem compromisso · 👕 sem precisar de kimono · resposta rápida</p>
+        <p class="fineprint">Não abriu o WhatsApp? <a id="waFallback" href="https://wa.me/556191157629" target="_blank" rel="noopener"><b>Toque aqui para falar com a gente</b></a>.</p>
       </form>
     </div>
   </div>
@@ -440,19 +447,82 @@
 
 <script>
   document.getElementById('ano').textContent = new Date().getFullYear();
-  var WHATS = '556191157629';
-  document.getElementById('leadForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var nome = document.getElementById('nome').value.trim();
-    var fone = document.getElementById('fone').value.trim();
-    var objEl = document.querySelector('input[name="obj"]:checked');
-    var obj = objEl ? objEl.value : 'ainda vou definir';
-    if(!nome || !fone){ alert('Por favor, preencha seu nome e WhatsApp. 🙂'); return; }
-    var msg = 'Olá! Sou ' + nome + ' e quero agendar minha AULA EXPERIMENTAL GRÁTIS na Rubão Team.'
-            + '\nMeu objetivo: ' + obj + '.'
-            + '\nMeu WhatsApp: ' + fone + '.';
-    window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg), '_blank');
-  });
+
+  /* =====================================================================
+     PROCESSO LEAD -> WHATSAPP (resiliente a falha)
+     • valida nome e telefone (DDD + país 55) com feedback acessível
+     • se o POPUP for bloqueado, cai para navegação na mesma aba
+     • try/catch + link de fallback: o lead NUNCA fica sem caminho
+  ===================================================================== */
+  (function(){
+    var WHATS    = '556191157629'; // número de destino — (61) 9115-7629
+    var form     = document.getElementById('leadForm');
+    var statusEl = document.getElementById('formStatus');
+    var fallback = document.getElementById('waFallback');
+    if(!form) return; // resiliência: ausência do form não derruba a página
+
+    function setStatus(msg, tipo){
+      if(!statusEl) return;
+      statusEl.textContent = msg || '';
+      statusEl.className = 'form-status' + (tipo ? ' ' + tipo : '');
+    }
+
+    // Normaliza telefone BR -> dígitos com DDI 55. Retorna null se inválido.
+    function normalizarFone(raw){
+      var d = String(raw || '').replace(/\D/g, '');
+      if (d.indexOf('55') === 0 && (d.length === 12 || d.length === 13)) return d;
+      if (d.length === 10 || d.length === 11) return '55' + d;
+      return null;
+    }
+
+    function montarUrl(nome, foneNorm, obj){
+      var msg = 'Olá! Sou ' + nome + ' e quero agendar minha AULA EXPERIMENTAL GRÁTIS na Rubão Team.'
+              + '\nMeu objetivo: ' + obj + '.'
+              + '\nMeu WhatsApp: ' + foneNorm + '.';
+      return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      try {
+        var nomeEl = document.getElementById('nome');
+        var foneEl = document.getElementById('fone');
+        var nome   = nomeEl ? nomeEl.value.trim() : '';
+        var objEl  = document.querySelector('input[name="obj"]:checked');
+        var obj    = objEl ? objEl.value : 'ainda vou definir';
+
+        if (nome.length < 2){
+          setStatus('Por favor, digite seu nome. 🙂', 'err');
+          if(nomeEl){ nomeEl.setAttribute('aria-invalid','true'); nomeEl.focus(); }
+          return;
+        }
+        if(nomeEl) nomeEl.removeAttribute('aria-invalid');
+
+        var foneNorm = normalizarFone(foneEl ? foneEl.value : '');
+        if (!foneNorm){
+          setStatus('Confira seu WhatsApp com DDD — ex.: (61) 9 9999-9999.', 'err');
+          if(foneEl){ foneEl.setAttribute('aria-invalid','true'); foneEl.focus(); }
+          return;
+        }
+        if(foneEl) foneEl.removeAttribute('aria-invalid');
+
+        var url = montarUrl(nome, foneNorm, obj);
+        if (fallback) fallback.href = url; // mantém o link de socorro atualizado
+
+        setStatus('Abrindo o WhatsApp… se não abrir, toque no link abaixo. 👇', 'ok');
+
+        // tenta nova aba; se o popup for bloqueado, navega na mesma aba (sempre funciona)
+        var win = window.open(url, '_blank');
+        if (!win || win.closed || typeof win.closed === 'undefined'){
+          window.location.href = url;
+        }
+      } catch (err){
+        // último recurso: garante um caminho clicável para o lead
+        setStatus('Não foi possível abrir o WhatsApp automaticamente. Toque no link abaixo. 👇', 'err');
+        if (fallback) fallback.focus();
+      }
+    });
+  })();
 
   // Scroll reveal — entrada sutil ao rolar (respeita prefers-reduced-motion)
   (function(){

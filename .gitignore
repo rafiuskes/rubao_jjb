@@ -4,3 +4,9 @@ Thumbs.db
 *.log
 .wrangler/
 .netlify/
+
+# Playwright / testes E2E
+test-results/
+playwright-report/
+blob-report/
+.playwright/

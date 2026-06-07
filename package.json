@@ -1,0 +1,13 @@
+{
+  "name": "rubao-jjb-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page Rubão Team Jiu-Jitsu — testes E2E do processo lead → WhatsApp",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}
